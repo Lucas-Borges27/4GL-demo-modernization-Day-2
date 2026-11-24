@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>REPORTS</title>
+  <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+  <div class="topbar"><a href="/">&larr; MAIN</a><h1>REPORTS</h1><span class="spacer"></span><a href="/swagger">Swagger</a></div>
+  <div class="container wide">
+    <div id="msg" class="alert"></div>
+
+    <!-- d4_report.4gl:7-34 MENU "REPORTS" (Options/File/Printer/Screen: a saida e sempre a tela; use Print para imprimir) -->
+    <div class="tabs">
+      <button id="tabLabels" class="active" title="Print mailing labels from customer list">Labels</button>
+      <button id="tabAr" title="Print current unpaid orders">Accounts-receivable</button>
+      <button id="tabBacklog" title="Print backlogged orders">Backlog</button>
+      <button id="tabStock" title="Print stock available">Stock-list</button>
+    </div>
+
+    <div class="card">
+      <h2 id="title"></h2>
+      <p id="hint" class="hint"></p>
+      <form id="repForm" autocomplete="off"></form>
+      <div class="toolbar">
+        <button id="btnRun" class="primary">Run report</button>
+        <button id="btnPrint" disabled>Print</button>
+      </div>
+      <div id="out" class="report-out"></div>
+    </div>
+  </div>
+  <script src="/js/common.js"></script>
+  <script src="/js/reports.js"></script>
+</body>
+</html>

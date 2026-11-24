@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Customer Form (custform.per) - Stores</title>
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+  <header>
+    <a href="index.html" class="brand">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+      Stores System
+    </a>
+    <nav>
+      <ul class="nav-links">
+        <li><a href="index.html">Menu Principal</a></li>
+        <li><a href="customer.html" class="active">Clientes (custform)</a></li>
+        <li><a href="orders.html">Pedidos (orderform)</a></li>
+        <li><a href="stock.html">Estoque</a></li>
+        <li><a href="reports.html">Relatórios (Reports)</a></li>
+        <li><a href="swagger-ui.html" target="_blank">Swagger API</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="container">
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <h1 class="card-title">CUSTOMER FORM (custform.per)</h1>
+          <span style="font-size: 13px; color: var(--text-muted);">Manutenção de Cadastro de Clientes</span>
+        </div>
+        <div class="btn-group">
+          <button type="button" id="btnOneAdd" class="btn btn-primary">One-add</button>
+          <button type="button" id="btnManyAdd" class="btn">Many-add</button>
+          <button type="button" id="btnFindCust" class="btn">Find-cust</button>
+          <button type="button" id="btnUpdateCust" class="btn" disabled>Update-cust</button>
+          <button type="button" id="btnDeleteCust" class="btn btn-danger" disabled>Delete-cust</button>
+          <button type="button" id="btnClearForm" class="btn">Clear</button>
+        </div>
+      </div>
+
+      <!-- Navegação BROWSE (quando houver múltiplos resultados) -->
+      <div id="browseBar" class="card" style="display: none; background-color: var(--surface-alt); padding: 12px; margin-bottom: 16px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+          <span id="browseStatus" style="font-weight: 600; color: #93c5fd;">Registros encontrados: 0</span>
+          <div class="btn-group">
+            <button type="button" id="btnFirst" class="btn">&laquo; First</button>
+            <button type="button" id="btnPrevious" class="btn">&lsaquo; Previous</button>
+            <button type="button" id="btnNext" class="btn">Next &rsaquo;</button>
+            <button type="button" id="btnLast" class="btn">Last &raquo;</button>
+            <button type="button" id="btnSelect" class="btn btn-success">Select</button>
+            <button type="button" id="btnQuitBrowse" class="btn">Quit Browse</button>
+          </div>
+        </div>
+      </div>
+
+      <form id="customerForm">
+        <div class="form-grid">
+          <!-- Number: NOENTRY -->
+          <div class="form-group">
+            <label for="customerNum">Number (customer_num)</label>
+            <input type="text" id="customerNum" name="customerNum" readonly placeholder="Gerado pelo banco (SERIAL)">
+            <span class="helper-text">Somente leitura (NOENTRY)</span>
+          </div>
+
+          <!-- Owner Name: fname, lname -->
+          <div class="form-group">
+            <label for="fname">First Name (fname)</label>
+            <input type="text" id="fname" name="fname" maxlength="15" placeholder="Nome">
+          </div>
+
+          <div class="form-group">
+            <label for="lname">Last Name (lname) *</label>
+            <input type="text" id="lname" name="lname" maxlength="15" required placeholder="Sobrenome (obrigatório)">
+          </div>
+
+          <!-- Company -->
+          <div class="form-group col-span-2">
+            <label for="company">Company (company)</label>
+            <input type="text" id="company" name="company" maxlength="20" placeholder="Nome da Empresa">
+          </div>
+
+          <!-- Address: address1, address2 -->
+          <div class="form-group col-span-2">
+            <label for="address1">Address 1 (address1)</label>
+            <input type="text" id="address1" name="address1" maxlength="20" placeholder="Endereço Linha 1">
+          </div>
+
+          <div class="form-group col-span-2">
+            <label for="address2">Address 2 (address2)</label>
+            <input type="text" id="address2" name="address2" maxlength="20" placeholder="Endereço Linha 2 (opcional)">
+          </div>
+
+          <!-- City, State, Zipcode -->
+          <div class="form-group">
+            <label for="city">City (city)</label>
+            <input type="text" id="city" name="city" maxlength="15" placeholder="Cidade">
+          </div>
+
+          <div class="form-group">
+            <label for="state">State (state - UPSHIFT) *</label>
+            <select id="state" name="state">
+              <option value="">Selecione o estado...</option>
+            </select>
+            <span class="helper-text">Convertido em maiúsculas (UPSHIFT)</span>
+          </div>
+
+          <div class="form-group">
+            <label for="zipcode">Zipcode (zipcode)</label>
+            <input type="text" id="zipcode" name="zipcode" maxlength="5" placeholder="CEP (5 dígitos)">
+          </div>
+
+          <!-- Telephone -->
+          <div class="form-group col-span-2">
+            <label for="phone">Telephone (phone)</label>
+            <input type="text" id="phone" name="phone" maxlength="18" placeholder="###-###-#### XXXXX">
+            <span class="helper-text">Máscara: PICTURE = "###-###-#### XXXXX"</span>
+          </div>
+        </div>
+
+        <div style="margin-top: 20px; display: flex; justify-content: flex-end; gap: 10px;">
+          <span id="manyAddIndicator" style="display: none; color: var(--warning); align-self: center; font-weight: 600;">
+            Modo Many-add Ativo (Inclusão Contínua)
+          </span>
+          <button type="button" id="btnCancel" class="btn">Cancelar</button>
+          <button type="submit" id="btnSave" class="btn btn-primary">Salvar Cliente</button>
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <footer>
+    Stores System &bull; Formulário de Clientes (custform.per)
+  </footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/customer.js"></script>
+</body>
+</html>

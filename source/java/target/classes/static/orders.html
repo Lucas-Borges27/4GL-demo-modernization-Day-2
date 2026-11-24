@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Order Form (orderform.per) - Stores</title>
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+  <header>
+    <a href="index.html" class="brand">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+      Stores System
+    </a>
+    <nav>
+      <ul class="nav-links">
+        <li><a href="index.html">Menu Principal</a></li>
+        <li><a href="customer.html">Clientes (custform)</a></li>
+        <li><a href="orders.html" class="active">Pedidos (orderform)</a></li>
+        <li><a href="stock.html">Estoque</a></li>
+        <li><a href="reports.html">Relatórios (Reports)</a></li>
+        <li><a href="swagger-ui.html" target="_blank">Swagger API</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="container">
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <h1 class="card-title">ORDER FORM (orderform.per)</h1>
+          <span style="font-size: 13px; color: var(--text-muted);">Entrada e Consulta de Pedidos</span>
+        </div>
+        <div class="btn-group">
+          <button type="button" id="btnAddOrder" class="btn btn-primary">Add-order</button>
+          <button type="button" id="btnFindOrder" class="btn">Find-order</button>
+          <button type="button" id="btnUpdateOrder" class="btn">Update-order</button>
+          <button type="button" id="btnDeleteOrder" class="btn btn-danger">Delete-order</button>
+          <button type="button" id="btnClearOrder" class="btn">Clear</button>
+          <button type="button" id="btnInvoice" class="btn">Fatura</button>
+        </div>
+      </div>
+
+      <!-- Seção 1: Dados do Cliente -->
+      <div class="card" style="background-color: var(--surface-alt); margin-bottom: 16px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+          <h2 style="font-size: 15px; color: #93c5fd;">CUSTOMER INFORMATION</h2>
+          <div class="btn-group">
+            <button type="button" id="btnSearchCustModal" class="btn btn-sm">Buscar Cliente...</button>
+            <button type="button" id="btnNewCust" class="btn btn-sm btn-primary">Novo Cliente...</button>
+          </div>
+        </div>
+
+        <!-- Cadastro rápido de cliente no fluxo do pedido (RN-09) -->
+        <div id="quickCustForm" class="card" style="display: none; margin-bottom: 12px;">
+          <h3 style="font-size: 14px; margin-bottom: 10px;">Cadastro rápido de cliente</h3>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="qcFname">First Name</label>
+              <input type="text" id="qcFname" maxlength="15">
+            </div>
+            <div class="form-group">
+              <label for="qcLname">Last Name *</label>
+              <input type="text" id="qcLname" maxlength="15" required>
+            </div>
+            <div class="form-group col-span-2">
+              <label for="qcCompany">Company</label>
+              <input type="text" id="qcCompany" maxlength="20">
+            </div>
+            <div class="form-group col-span-2">
+              <label for="qcAddress1">Address 1</label>
+              <input type="text" id="qcAddress1" maxlength="20">
+            </div>
+            <div class="form-group">
+              <label for="qcCity">City</label>
+              <input type="text" id="qcCity" maxlength="15">
+            </div>
+            <div class="form-group">
+              <label for="qcState">State</label>
+              <input type="text" id="qcState" maxlength="2" style="text-transform: uppercase;">
+            </div>
+            <div class="form-group">
+              <label for="qcZipcode">Zipcode</label>
+              <input type="text" id="qcZipcode" maxlength="5">
+            </div>
+            <div class="form-group">
+              <label for="qcPhone">Telephone</label>
+              <input type="text" id="qcPhone" maxlength="18">
+            </div>
+          </div>
+          <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 10px;">
+            <button type="button" id="btnQuickCustCancel" class="btn btn-sm">Cancelar</button>
+            <button type="button" id="btnQuickCustSave" class="btn btn-sm btn-success">Salvar e Usar no Pedido</button>
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="custNum">Customer Number</label>
+            <input type="number" id="custNum" placeholder="Digite o ID do cliente">
+          </div>
+          <div class="form-group">
+            <label for="custName">Contact Name</label>
+            <input type="text" id="custName" readonly placeholder="Nome do contato">
+          </div>
+          <div class="form-group col-span-2">
+            <label for="custCompany">Company Name</label>
+            <input type="text" id="custCompany" readonly placeholder="Empresa">
+          </div>
+          <div class="form-group col-span-2">
+            <label for="custAddress">Address</label>
+            <input type="text" id="custAddress" readonly placeholder="Endereço">
+          </div>
+          <div class="form-group">
+            <label for="custCityStateZip">City / State / Zip Code</label>
+            <input type="text" id="custCityStateZip" readonly placeholder="Cidade, Estado CEP">
+          </div>
+          <div class="form-group">
+            <label for="custPhone">Telephone</label>
+            <input type="text" id="custPhone" readonly placeholder="Telefone">
+          </div>
+        </div>
+      </div>
+
+      <!-- Seção 2: Cabeçalho do Pedido -->
+      <div class="card" style="background-color: var(--surface-alt); margin-bottom: 16px;">
+        <h2 style="font-size: 15px; color: #93c5fd; margin-bottom: 12px;">ORDER HEADER</h2>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="orderNum">Order No (order_num)</label>
+            <input type="text" id="orderNum" readonly placeholder="Gerado pelo banco (SERIAL)">
+          </div>
+          <div class="form-group">
+            <label for="orderDate">Order Date (order_date)</label>
+            <input type="date" id="orderDate">
+          </div>
+          <div class="form-group">
+            <label for="poNum">PO Number (po_num)</label>
+            <input type="text" id="poNum" maxlength="10" placeholder="PO Number">
+          </div>
+          <div class="form-group col-span-3">
+            <label for="shipInstruct">Shipping Instructions (ship_instruct)</label>
+            <input type="text" id="shipInstruct" maxlength="40" placeholder="Instruções de envio">
+          </div>
+        </div>
+      </div>
+
+      <!-- Seção 3: Grade de Itens (Screen Record s_items) -->
+      <div class="card" style="background-color: var(--surface-alt); margin-bottom: 16px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+          <h2 style="font-size: 15px; color: #93c5fd;">ORDER ITEMS (Máx. 10 itens)</h2>
+          <div class="btn-group">
+            <button type="button" id="btnAddItemRow" class="btn btn-sm btn-primary">+ Adicionar Linha</button>
+          </div>
+        </div>
+
+        <div class="table-responsive">
+          <table id="itemsTable">
+            <thead>
+              <tr>
+                <th style="width: 80px;">Item No.</th>
+                <th style="width: 120px;">Stock No.</th>
+                <th style="width: 100px;">Code</th>
+                <th>Description</th>
+                <th style="width: 100px;">Quantity</th>
+                <th style="width: 130px;">Price</th>
+                <th style="width: 130px;">Total</th>
+                <th style="width: 60px;">Ação</th>
+              </tr>
+            </thead>
+            <tbody id="itemsTableBody">
+              <!-- Linhas de itens geradas dinamicamente -->
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Total Corrente com Imposto e Frete (1,10) -->
+        <div class="running-total-box">
+          <span class="running-total-label">Running Total including Tax and Shipping Charges (110%):</span>
+          <span class="running-total-value" id="runningTotalValue">$0.00</span>
+        </div>
+      </div>
+
+      <!-- Modal de Histórico de Pedidos (Find-order) -->
+      <div id="ordersListModal" class="card" style="display: none; background-color: #0b1329; border: 2px solid var(--primary); margin-top: 16px;">
+        <div class="card-header">
+          <h2 class="card-title" id="ordersListTitle">Pedidos do Cliente</h2>
+          <button type="button" id="btnCloseOrdersModal" class="btn btn-sm">Fechar</button>
+        </div>
+        <div class="table-responsive">
+          <table>
+            <thead>
+              <tr>
+                <th>Pedido #</th>
+                <th>Data</th>
+                <th>PO Number</th>
+                <th>Instruções</th>
+                <th>Itens</th>
+                <th>Subtotal</th>
+                <th>Total (c/ Taxa)</th>
+                <th>Ação</th>
+              </tr>
+            </thead>
+            <tbody id="ordersModalTableBody">
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Botão de Gravação do Pedido -->
+      <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 16px;">
+        <button type="button" id="btnSubmitOrder" class="btn btn-success" style="font-size: 16px; padding: 10px 24px;">
+          Gravar Pedido e Emitir Fatura
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    Stores System &bull; Formulário de Pedidos (orderform.per)
+  </footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/orders.js"></script>
+</body>
+</html>

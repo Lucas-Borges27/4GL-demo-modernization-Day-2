@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stock Form (d4_stock.4gl) - Stores</title>
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+  <header>
+    <a href="index.html" class="brand">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+      Stores System
+    </a>
+    <nav>
+      <ul class="nav-links">
+        <li><a href="index.html">Menu Principal</a></li>
+        <li><a href="customer.html">Clientes (custform)</a></li>
+        <li><a href="orders.html">Pedidos (orderform)</a></li>
+        <li><a href="stock.html" class="active">Estoque (Stock)</a></li>
+        <li><a href="reports.html">Relatórios (Reports)</a></li>
+        <li><a href="swagger-ui.html" target="_blank">Swagger API</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="container">
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <h1 class="card-title">STOCK FORM (d4_stock.4gl)</h1>
+          <span style="font-size: 13px; color: var(--text-muted);">Manutenção do Catálogo de Estoque (tabelas stock e manufact)</span>
+        </div>
+        <div class="btn-group">
+          <button type="button" id="btnAddStock" class="btn btn-primary">Add-stock</button>
+          <button type="button" id="btnFindStock" class="btn">Find-stock</button>
+          <button type="button" id="btnUpdateStock" class="btn" disabled>Update-stock</button>
+          <button type="button" id="btnDeleteStock" class="btn btn-danger" disabled>Delete-stock</button>
+          <button type="button" id="btnClearForm" class="btn">Clear</button>
+        </div>
+      </div>
+
+      <div style="margin-bottom: 16px; background-color: var(--surface-alt); padding: 12px; border-radius: 6px; font-size: 14px; color: var(--text-muted);">
+        <strong>Nota de Modernização:</strong> No 4GL original, as 4 opções do menu Stock (Add, Find, Update, Delete) eram stubs. Aqui estão implementadas sobre as tabelas <code>stock</code> e <code>manufact</code>. Find-stock usa os campos preenchidos como filtro (vazio lista todo o catálogo).
+      </div>
+
+      <form id="stockForm">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="stockNum">Stock No. (stock_num) *</label>
+            <input type="number" id="stockNum" name="stockNum" min="1" max="32767" placeholder="Número do produto">
+          </div>
+
+          <div class="form-group">
+            <label for="manuCode">Manufacturer (manu_code) *</label>
+            <select id="manuCode" name="manuCode">
+              <option value="">Selecione o fabricante...</option>
+            </select>
+            <span class="helper-text">Validado na tabela manufact</span>
+          </div>
+
+          <div class="form-group">
+            <label for="description">Description (description)</label>
+            <input type="text" id="description" name="description" maxlength="15" placeholder="Descrição">
+          </div>
+
+          <div class="form-group">
+            <label for="unitPrice">Unit Price (unit_price) *</label>
+            <input type="number" id="unitPrice" name="unitPrice" min="0" step="0.01" placeholder="0.00">
+          </div>
+
+          <div class="form-group">
+            <label for="unit">Unit (unit)</label>
+            <input type="text" id="unit" name="unit" maxlength="4" placeholder="Ex.: each">
+          </div>
+
+          <div class="form-group">
+            <label for="unitDescr">Unit Description (unit_descr)</label>
+            <input type="text" id="unitDescr" name="unitDescr" maxlength="15" placeholder="Ex.: each">
+          </div>
+        </div>
+
+        <div style="margin-top: 20px; display: flex; justify-content: flex-end; gap: 10px;">
+          <button type="button" id="btnCancel" class="btn">Cancelar</button>
+          <button type="submit" id="btnSave" class="btn btn-primary">Salvar Item (Add-stock)</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title" style="font-size: 18px;">Catálogo de Estoque</h2>
+          <span id="resultStatus" style="font-size: 13px; color: var(--text-muted);">Carregando...</span>
+        </div>
+        <div class="btn-group">
+          <button type="button" id="btnRefreshStock" class="btn">Recarregar Catálogo</button>
+        </div>
+      </div>
+
+      <div class="table-responsive">
+        <table>
+          <thead>
+            <tr>
+              <th>Stock No.</th>
+              <th>Manu Code</th>
+              <th>Fabricante</th>
+              <th>Descrição</th>
+              <th>Preço Unitário</th>
+              <th>Unidade</th>
+              <th>Descrição Unidade</th>
+            </tr>
+          </thead>
+          <tbody id="stockTableBody">
+            <tr><td colspan="7" style="text-align: center;">Carregando catálogo de estoque...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    Stores System &bull; Módulo de Estoque (d4_stock.4gl)
+  </footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/stock.js"></script>
+</body>
+</html>

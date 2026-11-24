@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Customer Form</title>
+  <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+  <div class="topbar"><a href="/">&larr; MAIN</a><h1>Customer Form</h1><span class="spacer"></span><a href="/swagger">Swagger</a></div>
+  <div class="container">
+    <div id="msg" class="alert"></div>
+
+    <!-- custform.per: campos, rotulos e ordem preservados (f000..f008, a0) -->
+    <div class="card">
+      <h2>Customer Form</h2>
+      <p id="hint" class="hint"></p>
+      <form id="custForm" autocomplete="off">
+        <div class="field"><label for="customerNum">Number</label>
+          <input id="customerNum" class="w-num" readonly></div>
+        <div class="field"><label for="fname">Owner Name</label>
+          <input id="fname" class="w-15" maxlength="15"><input id="lname" class="w-15" maxlength="15"></div>
+        <div class="field"><label for="company">Company</label>
+          <input id="company" class="w-20" maxlength="20"></div>
+        <div class="field"><label for="address1">Address</label>
+          <input id="address1" class="w-20" maxlength="20"></div>
+        <div class="field"><label></label>
+          <input id="address2" class="w-20" maxlength="20"></div>
+        <div class="field"><label for="city">City</label>
+          <input id="city" class="w-15" maxlength="15">
+          <span class="sub">State:</span><input id="state" class="w-2" maxlength="2">
+          <button type="button" id="btnStates" title="State list">&hellip;</button>
+          <span class="sub">Zipcode:</span><input id="zipcode" class="w-5" maxlength="5"></div>
+        <div class="field"><label for="phone">Telephone</label>
+          <input id="phone" class="w-18" maxlength="18" placeholder="###-###-#### XXXXX"></div>
+      </form>
+      <div id="stateList" class="list hidden"></div>
+
+      <!-- d4_cust.4gl:17-46 MENU "CUSTOMER" -->
+      <div class="toolbar">
+        <button id="btnAdd" class="primary" title="Add a new customer to the database">One-add</button>
+        <button id="btnMany" title="Add several new customers to database">Many-add</button>
+        <button id="btnManyDone" class="hidden" title="Finish the multiple insert">Done</button>
+        <button id="btnFind" title="Look up specific customer">Find-cust</button>
+        <button id="btnRun" class="primary hidden">Run query</button>
+        <button id="btnUpdate" title="Modify current customer information">Update-cust</button>
+        <button id="btnDelete" class="danger" title="Remove a customer from database">Delete-cust</button>
+        <button id="btnClear" title="Clear the form">Clear</button>
+      </div>
+      <!-- d4_cust.4gl:131-158 MENU "BROWSE" -->
+      <div class="toolbar hidden" id="browse">
+        <button id="btnFirst">First</button>
+        <button id="btnPrev">Previous</button>
+        <button id="btnNext">Next</button>
+        <button id="btnLast">Last</button>
+        <span id="pos" class="status" style="align-self:center"></span>
+      </div>
+    </div>
+  </div>
+  <script src="/js/common.js"></script>
+  <script src="/js/customer.js"></script>
+</body>
+</html>

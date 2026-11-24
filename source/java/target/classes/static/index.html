@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stores Management - Modernização 4GL</title>
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+  <header>
+    <a href="index.html" class="brand">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+      Stores System (Modernização 4GL)
+    </a>
+    <nav>
+      <ul class="nav-links">
+        <li><a href="index.html" class="active">Menu Principal</a></li>
+        <li><a href="customer.html">Clientes (custform)</a></li>
+        <li><a href="orders.html">Pedidos (orderform)</a></li>
+        <li><a href="stock.html">Estoque (Stock)</a></li>
+        <li><a href="reports.html">Relatórios (Reports)</a></li>
+        <li><a href="swagger-ui.html" target="_blank">Swagger API</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="container">
+    <div class="card" style="margin-top: 20px;">
+      <div class="card-header">
+        <h1 class="card-title" style="font-size: 22px;">MENU PRINCIPAL (MAIN)</h1>
+        <span style="font-size: 13px; color: var(--text-muted);">Informix 4GL Stores Modernization</span>
+      </div>
+
+      <p style="color: var(--text-muted); margin-bottom: 24px;">
+        Selecione um dos módulos abaixo para acessar as funcionalidades do sistema:
+      </p>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px;">
+        <div class="card" style="background-color: var(--surface-alt); border-left: 4px solid var(--primary);">
+          <h2 style="font-size: 18px; margin-bottom: 8px; color: #fff;">Customer</h2>
+          <p style="font-size: 14px; color: var(--text-muted); margin-bottom: 16px;">
+            Inclusão (One-add/Many-add), consulta com navegação (Find-cust), alteração e exclusão de clientes.
+          </p>
+          <a href="customer.html" class="btn btn-primary" style="width: 100%; justify-content: center;">
+            Acessar Clientes (custform)
+          </a>
+        </div>
+
+        <div class="card" style="background-color: var(--surface-alt); border-left: 4px solid var(--success);">
+          <h2 style="font-size: 18px; margin-bottom: 8px; color: #fff;">Orders</h2>
+          <p style="font-size: 14px; color: var(--text-muted); margin-bottom: 16px;">
+            Inclusão de pedidos com itens de estoque, cálculo automático e consulta por cliente.
+          </p>
+          <a href="orders.html" class="btn btn-success" style="width: 100%; justify-content: center;">
+            Acessar Pedidos (orderform)
+          </a>
+        </div>
+
+        <div class="card" style="background-color: var(--surface-alt); border-left: 4px solid var(--warning);">
+          <h2 style="font-size: 18px; margin-bottom: 8px; color: #fff;">Stock</h2>
+          <p style="font-size: 14px; color: var(--text-muted); margin-bottom: 16px;">
+            Manutenção do catálogo de produtos e fabricantes: inclusão, consulta, alteração e exclusão (Add/Find/Update/Delete-stock).
+          </p>
+          <a href="stock.html" class="btn" style="width: 100%; justify-content: center;">
+            Acessar Estoque
+          </a>
+        </div>
+
+        <div class="card" style="background-color: var(--surface-alt); border-left: 4px solid #06b6d4;">
+          <h2 style="font-size: 18px; margin-bottom: 8px; color: #fff;">Reports</h2>
+          <p style="font-size: 14px; color: var(--text-muted); margin-bottom: 16px;">
+            Etiquetas postais, contas a receber e fatura. Visualizar, baixar (.out/PDF) e imprimir pelo navegador.
+          </p>
+          <a href="reports.html" class="btn" style="width: 100%; justify-content: center;">
+            Acessar Relatórios
+          </a>
+        </div>
+
+        <div class="card" style="background-color: var(--surface-alt); border-left: 4px solid #a855f7;">
+          <h2 style="font-size: 18px; margin-bottom: 8px; color: #fff;">Swagger OpenAPI</h2>
+          <p style="font-size: 14px; color: var(--text-muted); margin-bottom: 16px;">
+            Documentação técnica interativa e teste direto dos endpoints da API REST em /api/v1.
+          </p>
+          <a href="swagger-ui.html" target="_blank" class="btn" style="width: 100%; justify-content: center;">
+            Abrir Swagger UI
+          </a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    Stores System &bull; Modernização Informix 4GL para Spring Boot 3 / Java 21
+  </footer>
+
+  <script src="js/api.js"></script>
+</body>
+</html>

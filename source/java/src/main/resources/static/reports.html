@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reports (d4_report.4gl) - Stores</title>
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+  <header>
+    <a href="index.html" class="brand">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+      Stores System
+    </a>
+    <nav>
+      <ul class="nav-links">
+        <li><a href="index.html">Menu Principal</a></li>
+        <li><a href="customer.html">Clientes (custform)</a></li>
+        <li><a href="orders.html">Pedidos (orderform)</a></li>
+        <li><a href="stock.html">Estoque</a></li>
+        <li><a href="reports.html" class="active">Relatórios (Reports)</a></li>
+        <li><a href="swagger-ui.html" target="_blank">Swagger API</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="container">
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <h1 class="card-title">REPORTS (d4_report.4gl)</h1>
+          <span style="font-size: 13px; color: var(--text-muted);">Etiquetas, Contas a Receber e Fatura</span>
+        </div>
+      </div>
+
+      <div style="margin-bottom: 16px; background-color: var(--surface-alt); padding: 12px; border-radius: 6px; font-size: 14px; color: var(--text-muted);">
+        <strong>Nota de Modernização:</strong> as opções de saída do 4GL (tela, arquivo e impressora) foram substituídas por
+        <strong>Visualizar</strong>, <strong>Baixar</strong> (.out ou PDF) e <strong>Imprimir</strong> pelo navegador.
+        Backlog e Stock-list continuam sem implementação, como no legado.
+      </div>
+
+      <div class="report-menu">
+        <div class="card" style="background-color: var(--surface-alt); border-left: 4px solid var(--primary);">
+          <h2 style="font-size: 18px; margin-bottom: 8px; color: #fff;">Labels</h2>
+          <p style="font-size: 14px; color: var(--text-muted); margin-bottom: 16px;">
+            Etiquetas postais a partir de uma consulta de clientes por qualquer campo, ordenadas por CEP.
+          </p>
+          <a href="report-labels.html" class="btn btn-primary" style="width: 100%; justify-content: center;">Abrir Labels</a>
+        </div>
+
+        <div class="card" style="background-color: var(--surface-alt); border-left: 4px solid var(--success);">
+          <h2 style="font-size: 18px; margin-bottom: 8px; color: #fff;">Accounts-receivable</h2>
+          <p style="font-size: 14px; color: var(--text-muted); margin-bottom: 16px;">
+            Pedidos ainda não pagos, agrupados por cliente e pedido, com total por cliente.
+          </p>
+          <a href="report-ar.html" class="btn btn-success" style="width: 100%; justify-content: center;">Abrir Contas a Receber</a>
+        </div>
+
+        <div class="card" style="background-color: var(--surface-alt); border-left: 4px solid var(--warning);">
+          <h2 style="font-size: 18px; margin-bottom: 8px; color: #fff;">Fatura (Invoice)</h2>
+          <p style="font-size: 14px; color: var(--text-muted); margin-bottom: 16px;">
+            Fatura comercial de um pedido, com frete de 3,5% e imposto de 6,5%.
+          </p>
+          <a href="invoice.html" class="btn" style="width: 100%; justify-content: center;">Abrir Fatura</a>
+        </div>
+
+        <div class="card" style="background-color: var(--surface-alt); border-left: 4px solid var(--border);">
+          <h2 style="font-size: 18px; margin-bottom: 8px; color: #fff;">Backlog / Stock-list</h2>
+          <p style="font-size: 14px; color: var(--text-muted); margin-bottom: 16px;">
+            Opções não implementadas no legado.
+          </p>
+          <div class="btn-group">
+            <button type="button" id="btnBacklog" class="btn">Backlog</button>
+            <button type="button" id="btnStockList" class="btn">Stock-list</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    Stores System &bull; Relatórios (d4_report.4gl)
+  </footer>
+
+  <script src="js/api.js"></script>
+  <script>
+    // Stubs do legado (RN-25): d4_report.4gl:267-274 (print_backlog, print_stock)
+    document.getElementById('btnBacklog').addEventListener('click', async () => {
+      try { await API.get('/api/v1/reports/backlog'); } catch (e) {}
+    });
+    document.getElementById('btnStockList').addEventListener('click', async () => {
+      try { await API.get('/api/v1/reports/stock-list'); } catch (e) {}
+    });
+  </script>
+</body>
+</html>
