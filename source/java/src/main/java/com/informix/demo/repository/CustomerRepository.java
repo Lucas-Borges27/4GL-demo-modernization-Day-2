@@ -19,15 +19,17 @@ public interface CustomerRepository extends JpaRepository<Customer, Integer>, Jp
 
     List<Customer> findAllByOrderByLnameAsc();
 
-    @Query("SELECT c FROM Customer c WHERE " +
-            "(:fname IS NULL OR LOWER(c.fname) LIKE LOWER(CONCAT('%', :fname, '%'))) AND " +
-            "(:lname IS NULL OR LOWER(c.lname) LIKE LOWER(CONCAT('%', :lname, '%'))) AND " +
-            "(:company IS NULL OR LOWER(c.company) LIKE LOWER(CONCAT('%', :company, '%'))) AND " +
-            "(:city IS NULL OR LOWER(c.city) LIKE LOWER(CONCAT('%', :city, '%'))) AND " +
-            "(:state IS NULL OR UPPER(c.state) = UPPER(:state)) AND " +
-            "(:zipcode IS NULL OR c.zipcode LIKE CONCAT('%', :zipcode, '%')) AND " +
-            "(:phone IS NULL OR c.phone LIKE CONCAT('%', :phone, '%')) " +
-            "ORDER BY c.lname ASC, c.fname ASC")
+    @Query(value =
+            "SELECT * FROM customer WHERE " +
+            "(:fname IS NULL OR LOWER(fname) LIKE '%' || LOWER(:fname) || '%') AND " +
+            "(:lname IS NULL OR LOWER(lname) LIKE '%' || LOWER(:lname) || '%') AND " +
+            "(:company IS NULL OR LOWER(company) LIKE '%' || LOWER(:company) || '%') AND " +
+            "(:city IS NULL OR LOWER(city) LIKE '%' || LOWER(:city) || '%') AND " +
+            "(:state IS NULL OR UPPER(state) = UPPER(:state)) AND " +
+            "(:zipcode IS NULL OR zipcode LIKE '%' || :zipcode || '%') AND " +
+            "(:phone IS NULL OR phone LIKE '%' || :phone || '%') " +
+            "ORDER BY lname ASC, fname ASC",
+            nativeQuery = true)
     List<Customer> findByCriteria(
             @Param("fname") String fname,
             @Param("lname") String lname,
@@ -41,15 +43,17 @@ public interface CustomerRepository extends JpaRepository<Customer, Integer>, Jp
     /**
      * Mesma consulta de {@link #findByCriteria}, com paginação.
      */
-    @Query("SELECT c FROM Customer c WHERE " +
-            "(:fname IS NULL OR LOWER(c.fname) LIKE LOWER(CONCAT('%', :fname, '%'))) AND " +
-            "(:lname IS NULL OR LOWER(c.lname) LIKE LOWER(CONCAT('%', :lname, '%'))) AND " +
-            "(:company IS NULL OR LOWER(c.company) LIKE LOWER(CONCAT('%', :company, '%'))) AND " +
-            "(:city IS NULL OR LOWER(c.city) LIKE LOWER(CONCAT('%', :city, '%'))) AND " +
-            "(:state IS NULL OR UPPER(c.state) = UPPER(:state)) AND " +
-            "(:zipcode IS NULL OR c.zipcode LIKE CONCAT('%', :zipcode, '%')) AND " +
-            "(:phone IS NULL OR c.phone LIKE CONCAT('%', :phone, '%')) " +
-            "ORDER BY c.lname ASC, c.fname ASC")
+    @Query(value =
+            "SELECT SKIP :skip FIRST :first * FROM customer WHERE " +
+            "(:fname IS NULL OR LOWER(fname) LIKE '%' || LOWER(:fname) || '%') AND " +
+            "(:lname IS NULL OR LOWER(lname) LIKE '%' || LOWER(:lname) || '%') AND " +
+            "(:company IS NULL OR LOWER(company) LIKE '%' || LOWER(:company) || '%') AND " +
+            "(:city IS NULL OR LOWER(city) LIKE '%' || LOWER(:city) || '%') AND " +
+            "(:state IS NULL OR UPPER(state) = UPPER(:state)) AND " +
+            "(:zipcode IS NULL OR zipcode LIKE '%' || :zipcode || '%') AND " +
+            "(:phone IS NULL OR phone LIKE '%' || :phone || '%') " +
+            "ORDER BY lname ASC, fname ASC",
+            nativeQuery = true)
     List<Customer> findByCriteriaPaged(
             @Param("fname") String fname,
             @Param("lname") String lname,
@@ -58,6 +62,7 @@ public interface CustomerRepository extends JpaRepository<Customer, Integer>, Jp
             @Param("state") String state,
             @Param("zipcode") String zipcode,
             @Param("phone") String phone,
-            Pageable pageable
+            @Param("skip") int skip,
+            @Param("first") int first
     );
 }

@@ -8,7 +8,6 @@ import com.informix.demo.exception.BusinessRuleException;
 import com.informix.demo.exception.ResourceNotFoundException;
 import com.informix.demo.repository.CustomerRepository;
 import com.informix.demo.repository.OrderRepository;
-import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -103,9 +102,10 @@ public class CustomerService {
             if (page < 0 || size < 1) {
                 throw new BusinessRuleException("Page must be >= 0 and size must be >= 1", "INVALID_PAGINATION");
             }
+            int skip = page * size;
             return customerRepository.findByCriteriaPaged(
                     cleanFname, cleanLname, cleanCompany, cleanCity, cleanState, cleanZipcode, cleanPhone,
-                    PageRequest.of(page, size)
+                    skip, size
             ).stream().map(CustomerDTO::fromEntity).toList();
         }
 
